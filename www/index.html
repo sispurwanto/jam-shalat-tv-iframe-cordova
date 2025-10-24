@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Jam Shalat TV</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: black;
+        }
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <iframe id="mainFrame" src=""></iframe>
+
+    <script src="cordova.js"></script>
+    <script>
+    document.addEventListener('deviceready', function() {
+        // Jaga agar layar tetap menyala
+        if (window.plugins && window.plugins.insomnia) {
+            window.plugins.insomnia.keepAwake();
+        }
+
+        // Fullscreen mode
+        if (window.AndroidFullScreen) {
+            AndroidFullScreen.immersiveMode();
+        }
+
+        // Lock landscape
+        if (screen.orientation) {
+            screen.orientation.lock('landscape');
+        }
+
+        // Redirect ke web app online
+        // const url = "https://istiqomahberamal.com/jam-shalat-tv/?masjid=mustaqim";
+        const url = "https://istiqomahberamal.com/jam-shalat-tv";
+        document.getElementById("mainFrame").src = url;
+    });
+    </script>
+</body>
+</html>
